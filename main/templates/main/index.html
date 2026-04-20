@@ -2,20 +2,27 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>News</title>
 </head>
 <body>
 
-
 {% for category in categories %}
-<a href="">{{ category.name }}& nbsp;&nbsp;</a>
+    <a href="{% url 'news_category' category.id %}">
+        {{ category.name }}
+    </a>&nbsp;&nbsp;
 {% endfor %}
 
-<h1>Kitoblar ro'yxati</h1>
+<h1>News ro'yxati</h1>
 
-<ul>    
-{% for book in books %}
-<li>Name: <</li>
+<ul>
+{% for news in news_list %}
+    <li>
+        <a href="{% url 'news_detail' news.id %}">
+            {{ news.author }}
+        </a>
+    </li>
+{% empty %}
+    <li>Hech qanday news yo'q</li>
 {% endfor %}
 </ul>
 

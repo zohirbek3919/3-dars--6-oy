@@ -2,13 +2,26 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>{{ news.author }}</title>
 </head>
 <body>
 
-<h1>{{ book.name }}</h1>
-<p>Narxi: {{ book.price }}</p>
-<p>Author: {{ book.author }}</p>
+{% if news %}
+    <h1>{{ news.author }}</h1>
+
+    <p>Kategoriya: {{ news.category.name }}</p>
+    <p>Yil: {{ news.published_year }}</p>
+    <p>Ko'rishlar: {{ news.views }}</p>
+
+    {% if news.image %}
+        <img src="{{ news.image.url }}" width="300">
+    {% endif %}
+
+    <p>{{ news.text }}</p>
+
+{% else %}
+    <h2>News topilmadi</h2>
+{% endif %}
 
 <a href="{% url 'home' %}">⬅️ Ortga</a>
 
